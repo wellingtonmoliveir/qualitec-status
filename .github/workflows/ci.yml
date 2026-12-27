@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Construir a imagem
+        run: docker build -t qualitec-status:ci .
+
+      - name: Subir o container
+        run: docker run -d --name qualitec-status -p 8000:8000 qualitec-status:ci
+
+      - name: Testar a rota de saúde
+        run: |
+          for i in $(seq 1 10); do
+            if curl -fs http://localhost:8000/health; then
+              echo "Health OK"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Health falhou"
+          docker logs qualitec-status
+          exit 1
+
+      - name: Mostrar logs em caso de falha
+        if: failure()
+        run: docker logs qualitec-status
