@@ -1,0 +1,8 @@
+services:
+  status:
+    build: .
+    image: qualitec-status:1.0
+    container_name: qualitec-status
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
