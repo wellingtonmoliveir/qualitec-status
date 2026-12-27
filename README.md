@@ -10,7 +10,7 @@ badge.svg
 Aplicação Python simples com rota de saúde, containerizada com Docker
 e orquestrada localmente com Docker Compose. Projeto de estudo prático
 de DevOps: imagem, container, healthcheck e configuração versionada.
-
+Rodamos 2 vezes e ok
 ## Como rodar
 
 Pré-requisito: Docker Desktop instalado e em execução.
