@@ -1,4 +1,11 @@
 # Qualitec Status
+[
+github.com
+
+badge.svg
+
+](https://github.com/wellingtonmoliveir/qualitec-status/actions/workflows/ci.yml)
+
 
 Aplicação Python simples com rota de saúde, containerizada com Docker
 e orquestrada localmente com Docker Compose. Projeto de estudo prático
